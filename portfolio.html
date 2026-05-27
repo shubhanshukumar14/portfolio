@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubhanshu Kumar — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a; --surface: #111; --border: #222; --accent: #c8f135;
+    --accent2: #7effc4; --text: #f0f0f0; --muted: #666; --card: #141414;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 4rem; border-bottom:1px solid var(--border); background:rgba(10,10,10,0.9); backdrop-filter:blur(12px); }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; }
+  .nav-logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; text-transform:uppercase; font-family:'DM Mono',monospace; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+
+  .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:0 4rem; padding-top:5rem; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-200px; right:-200px; width:600px; height:600px; background:radial-gradient(circle,rgba(200,241,53,0.07) 0%,transparent 70%); pointer-events:none; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(200,241,53,0.08); border:1px solid rgba(200,241,53,0.2); border-radius:100px; padding:6px 16px; font-size:0.78rem; color:var(--accent); font-family:'DM Mono',monospace; margin-bottom:1.5rem; }
+  .badge-dot { width:7px; height:7px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-name { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(3rem,5vw,5rem); line-height:1.0; letter-spacing:-2px; margin-bottom:0.5rem; }
+  .hero-name .line2 { color:var(--accent); }
+  .hero-title { font-family:'DM Mono',monospace; font-size:0.88rem; color:var(--accent2); letter-spacing:1px; margin-bottom:1.5rem; }
+  .hero-desc { color:var(--muted); font-size:1rem; max-width:460px; line-height:1.8; margin-bottom:2.5rem; }
+  .hero-desc strong { color:var(--text); font-weight:500; }
+  .hero-cta { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--accent); color:#0a0a0a; padding:0.85rem 2rem; border-radius:4px; font-weight:700; font-size:0.9rem; text-decoration:none; font-family:'Syne',sans-serif; transition:transform 0.15s,box-shadow 0.15s; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,241,53,0.25); }
+  .btn-ghost { border:1px solid var(--border); color:var(--text); padding:0.85rem 2rem; border-radius:4px; font-size:0.9rem; text-decoration:none; font-family:'Syne',sans-serif; transition:border-color 0.2s; }
+  .btn-ghost:hover { border-color:var(--muted); }
+  .hero-right { display:flex; justify-content:center; align-items:center; }
+  .code-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; font-family:'DM Mono',monospace; font-size:0.8rem; line-height:1.9; width:380px; }
+  .code-bar { display:flex; gap:6px; margin-bottom:1.25rem; }
+  .code-dot { width:11px; height:11px; border-radius:50%; }
+  .code-dot.r{background:#ff5f56} .code-dot.y{background:#febc2e} .code-dot.g{background:#27c840}
+  .c-kw{color:#7effc4} .c-fn{color:#c8f135} .c-str{color:#ff9a6c} .c-cm{color:#444} .c-var{color:#aaa}
+
+  section { padding:6rem 4rem; }
+  .section-label { font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--accent); letter-spacing:2px; text-transform:uppercase; margin-bottom:0.75rem; }
+  .section-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(2rem,3.5vw,3rem); letter-spacing:-1.5px; margin-bottom:3rem; line-height:1.1; }
+
+  #leetcode { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .lc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin-bottom:2rem; }
+  .lc-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; text-align:center; }
+  .lc-num { font-family:'Syne',sans-serif; font-weight:800; font-size:2.2rem; letter-spacing:-1px; line-height:1; margin-bottom:4px; }
+  .lc-label { font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+  .lc-num.green{color:#00b8a3} .lc-num.yellow{color:#ffa116} .lc-num.red{color:#ef4743} .lc-num.acc{color:var(--accent)}
+  .streak-bar { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem 2rem; display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; }
+  .streak-item { text-align:center; }
+  .streak-num { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent); letter-spacing:-1px; }
+  .streak-label { font-size:0.8rem; color:var(--muted); font-family:'DM Mono',monospace; margin-top:2px; }
+  .lc-topics { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .lc-tag { background:rgba(200,241,53,0.07); border:1px solid rgba(200,241,53,0.15); color:var(--accent); font-family:'DM Mono',monospace; font-size:0.7rem; padding:4px 12px; border-radius:100px; }
+
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .skill-card { background:var(--card); padding:2rem; transition:background 0.2s; }
+  .skill-card:hover { background:#1a1a1a; }
+  .skill-icon { font-size:1.8rem; margin-bottom:0.75rem; }
+  .skill-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:0.4rem; }
+  .skill-level { font-family:'DM Mono',monospace; font-size:0.7rem; color:var(--accent); letter-spacing:1px; text-transform:uppercase; margin-bottom:0.6rem; }
+  .skill-desc { font-size:0.83rem; color:var(--muted); line-height:1.6; }
+  .skill-bar { height:3px; background:var(--border); border-radius:2px; margin-top:1rem; }
+  .skill-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; }
+
+  #about { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
+  .stat-box { border:1px solid var(--border); border-radius:8px; padding:1.25rem; }
+  .stat-number { font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; color:var(--accent); letter-spacing:-1px; }
+  .stat-desc { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+  .about-text { color:var(--muted); font-size:0.95rem; line-height:1.9; }
+  .about-text p+p { margin-top:1rem; }
+  .about-text strong { color:var(--text); font-weight:500; }
+  .terminal { background:#0e0e0e; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .terminal-bar { background:var(--surface); border-bottom:1px solid var(--border); padding:0.75rem 1rem; display:flex; align-items:center; gap:8px; font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); }
+  .terminal-body { padding:1.5rem; font-family:'DM Mono',monospace; font-size:0.8rem; line-height:2; }
+  .t-prompt{color:var(--accent2)} .t-cmd{color:var(--text)} .t-out{color:var(--muted); padding-left:1rem;} .t-out span{color:var(--accent)}
+
+  #projects { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+  .project-card { border:1px solid var(--border); border-radius:12px; padding:2rem; background:var(--card); transition:border-color 0.2s,transform 0.2s; position:relative; overflow:hidden; }
+  .project-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent2)); transform:scaleX(0); transition:transform 0.3s; }
+  .project-card:hover::before { transform:scaleX(1); }
+  .project-card:hover { border-color:#333; transform:translateY(-3px); }
+  .project-num { font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--muted); letter-spacing:1px; margin-bottom:1rem; }
+  .project-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:0.75rem; }
+  .project-desc { font-size:0.88rem; color:var(--muted); line-height:1.7; margin-bottom:1.25rem; }
+  .project-tags { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .tag { background:rgba(200,241,53,0.07); border:1px solid rgba(200,241,53,0.15); color:var(--accent); font-family:'DM Mono',monospace; font-size:0.7rem; padding:3px 10px; border-radius:3px; }
+
+  .exp-list { display:flex; flex-direction:column; gap:1.5rem; }
+  .exp-card { border:1px solid var(--border); border-radius:12px; padding:1.75rem 2rem; background:var(--card); display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start; transition:border-color 0.2s; }
+  .exp-card:hover { border-color:#333; }
+  .exp-org { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:4px; }
+  .exp-role { font-size:0.88rem; color:var(--accent2); margin-bottom:0.5rem; font-family:'DM Mono',monospace; font-size:0.78rem; }
+  .exp-desc { font-size:0.85rem; color:var(--muted); line-height:1.7; }
+  .exp-date { font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--accent); letter-spacing:0.5px; white-space:nowrap; text-align:right; }
+
+  #certificates { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .certs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
+  .cert-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; display:flex; flex-direction:column; gap:0.5rem; transition:border-color 0.2s,transform 0.15s; }
+  .cert-card:hover { border-color:#333; transform:translateY(-2px); }
+  .cert-issuer { font-family:'DM Mono',monospace; font-size:0.68rem; color:var(--accent); letter-spacing:1px; text-transform:uppercase; }
+  .cert-name { font-family:'Syne',sans-serif; font-weight:700; font-size:0.93rem; line-height:1.3; }
+  .cert-date { font-size:0.78rem; color:var(--muted); font-family:'DM Mono',monospace; }
+  .cert-badge { display:inline-block; background:rgba(126,255,196,0.07); border:1px solid rgba(126,255,196,0.15); color:var(--accent2); font-family:'DM Mono',monospace; font-size:0.65rem; padding:2px 8px; border-radius:3px; letter-spacing:0.5px; margin-top:2px; align-self:flex-start; }
+
+  #contact { text-align:center; }
+  .contact-inner { max-width:620px; margin:0 auto; }
+  .contact-email { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.2rem,2.5vw,1.9rem); color:var(--accent); letter-spacing:-0.5px; display:block; margin:2rem 0; text-decoration:none; transition:opacity 0.2s; word-break:break-all; }
+  .contact-email:hover { opacity:0.7; }
+  .social-links { display:flex; justify-content:center; gap:1rem; margin-top:2rem; flex-wrap:wrap; }
+  .social-link { font-family:'DM Mono',monospace; font-size:0.8rem; color:var(--muted); text-decoration:none; border:1px solid var(--border); padding:0.6rem 1.25rem; border-radius:4px; transition:color 0.2s,border-color 0.2s; }
+  .social-link:hover { color:var(--accent); border-color:var(--accent); }
+
+  footer { border-top:1px solid var(--border); padding:1.5rem 4rem; display:flex; justify-content:space-between; align-items:center; font-family:'DM Mono',monospace; font-size:0.75rem; color:var(--muted); }
+
+  .fade-up { opacity:0; transform:translateY(28px); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .fade-up.visible { opacity:1; transform:none; }
+
+  @media(max-width:900px){
+    nav { padding:1rem 1.5rem; }
+    .nav-links { gap:1rem; }
+    .hero { grid-template-columns:1fr; padding:6rem 1.5rem 3rem; }
+    .hero-right { display:none; }
+    section { padding:4rem 1.5rem; }
+    #about { grid-template-columns:1fr; }
+    .exp-card { grid-template-columns:1fr; }
+    footer { flex-direction:column; gap:0.5rem; text-align:center; padding:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SK<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#leetcode">LeetCode</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certificates">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span>Open to internships &amp; collaboration</div>
+    <h1 class="hero-name">Shubhanshu<br><span class="line2">Kumar.</span></h1>
+    <p class="hero-title">Software Engineer · 3rd Year CSE · ADGITM · Age 20</p>
+    <p class="hero-desc">
+      Building things with code — <strong>259 LeetCode problems</strong> solved with a 259-day max streak.
+      Certified by <strong>Microsoft, IBM &amp; Deloitte</strong>. 2 AI internships completed with AICTE.
+    </p>
+    <div class="hero-cta">
+      <a href="#leetcode" class="btn-primary">LeetCode Stats</a>
+      <a href="#certificates" class="btn-ghost">Certificates</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="code-card">
+      <div class="code-bar"><span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span></div>
+      <span class="c-kw">const</span> <span class="c-fn">dev</span> = {<br>
+      &nbsp;&nbsp;<span class="c-var">name</span>: <span class="c-str">"Shubhanshu Kumar"</span>,<br>
+      &nbsp;&nbsp;<span class="c-var">college</span>: <span class="c-str">"ADGITM · 3rd Year"</span>,<br>
+      &nbsp;&nbsp;<span class="c-var">leetcode</span>: <span class="c-str">259</span> <span class="c-cm">// solved ✓</span>,<br>
+      &nbsp;&nbsp;<span class="c-var">streak</span>: <span class="c-str">259</span> <span class="c-cm">// days max 🔥</span>,<br>
+      &nbsp;&nbsp;<span class="c-var">certs</span>: [<span class="c-str">"Microsoft"</span>,<span class="c-str">"IBM"</span>,<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-str">"Deloitte"</span>,<span class="c-str">"AICTE"</span>],<br>
+      &nbsp;&nbsp;<span class="c-var">focus</span>: <span class="c-str">"DSA + AI + Web"</span>,<br>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- LEETCODE -->
+<section id="leetcode">
+  <div class="section-label">Competitive Programming</div>
+  <h2 class="section-title">LeetCode Stats</h2>
+  <div class="lc-grid">
+    <div class="lc-card fade-up">
+      <div class="lc-num acc">259</div>
+      <div class="lc-label">Total Solved</div>
+    </div>
+    <div class="lc-card fade-up">
+      <div class="lc-num green">155</div>
+      <div class="lc-label">Easy</div>
+    </div>
+    <div class="lc-card fade-up">
+      <div class="lc-num yellow">89</div>
+      <div class="lc-label">Medium</div>
+    </div>
+    <div class="lc-card fade-up">
+      <div class="lc-num red">15</div>
+      <div class="lc-label">Hard</div>
+    </div>
+  </div>
+  <div class="streak-bar fade-up">
+    <div class="streak-item"><div class="streak-num">259</div><div class="streak-label">Active days</div></div>
+    <div class="streak-item"><div class="streak-num">259</div><div class="streak-label">Max streak</div></div>
+    <div class="streak-item"><div class="streak-num">2026</div><div class="streak-label">LeetCode badge</div></div>
+    <div class="streak-item"><div class="streak-num">3</div><div class="streak-label">Streak badges</div></div>
+  </div>
+  <div class="lc-topics fade-up">
+    <span class="lc-tag">Arrays &amp; Hashing</span>
+    <span class="lc-tag">Two Pointers</span>
+    <span class="lc-tag">Sliding Window</span>
+    <span class="lc-tag">Binary Search</span>
+    <span class="lc-tag">Linked Lists</span>
+    <span class="lc-tag">Trees</span>
+    <span class="lc-tag">Graphs</span>
+    <span class="lc-tag">Dynamic Programming</span>
+    <span class="lc-tag">Backtracking</span>
+    <span class="lc-tag">Stack &amp; Queue</span>
+    <span class="lc-tag">Greedy</span>
+    <span class="lc-tag">Recursion</span>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">DSA & Algorithms</div>
+      <div class="skill-level">Advanced</div>
+      <div class="skill-desc">259+ LeetCode problems. Arrays, trees, graphs, DP, sorting — 273-day max streak.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🔷</div>
+      <div class="skill-name">C++</div>
+      <div class="skill-level">Proficient</div>
+      <div class="skill-desc">Competitive programming, STL, OOP, file handling — used across all compiler design lab experiments.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Intermediate</div>
+      <div class="skill-desc">Scripting, data analysis, ML basics — used in AI internships and Deloitte analytics simulation.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML & CSS</div>
+      <div class="skill-level">Intermediate</div>
+      <div class="skill-desc">Semantic markup, responsive layouts, flexbox, grid — clean UIs from scratch.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">✨</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-level">Intermediate</div>
+      <div class="skill-desc">DOM manipulation, events, fetch API, ES6+ — building interactive experiences.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:62%"></div></div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI & Azure Cloud</div>
+      <div class="skill-level">Certified</div>
+      <div class="skill-desc">Azure AI, Generative AI, NLP, Machine Learning — Microsoft + IBM certified. 2 AI internships.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left fade-up">
+    <div class="section-label">Who I am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-text">
+      <p>Hey! I'm <strong>Shubhanshu Kumar</strong>, a 20-year-old CSE student at <strong>Dr. Akhilesh Das Gupta Institute of Technology (ADGITM)</strong> in my 3rd year.</p>
+      <p>I grind <strong>DSA daily</strong> — 259 problems solved on LeetCode with a 273-day max streak and a LeetCode Badge 2026. I've also completed <strong>two full AI internships</strong> with Microsoft, AICTE, IBM SkillsBuild, and Edunet Foundation.</p>
+      <p>Outside college, I've earned <strong>10+ certifications</strong> from Microsoft, IBM, Simplilearn, and Deloitte — covering AI, Azure cloud, machine learning, NLP, networking, and data analytics.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><div class="stat-number">259+</div><div class="stat-desc">LeetCode solved</div></div>
+      <div class="stat-box"><div class="stat-number">273</div><div class="stat-desc">Day max streak</div></div>
+      <div class="stat-box"><div class="stat-number">12+</div><div class="stat-desc">Certifications</div></div>
+      <div class="stat-box"><div class="stat-number">2</div><div class="stat-desc">AI Internships</div></div>
+    </div>
+  </div>
+  <div class="about-right fade-up">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span>
+        &nbsp; shubhanshu ~ bash
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">whoami</span></div>
+        <div class="t-out"><span>Shubhanshu Kumar</span> — CSE · ADGITM</div><br>
+        <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">cat interests.txt</span></div>
+        <div class="t-out">• <span>Competitive Programming</span></div>
+        <div class="t-out">• <span>AI &amp; Machine Learning</span></div>
+        <div class="t-out">• <span>Web Development</span></div>
+        <div class="t-out">• <span>Compiler Design</span></div><br>
+        <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">cat internships.txt</span></div>
+        <div class="t-out">• <span>Microsoft + AICTE (Foundations of AI)</span></div>
+        <div class="t-out">• <span>Edunet + AICTE + IBM (AI · 6 weeks)</span></div><br>
+        <div><span class="t-prompt">➜ ~</span> <span class="t-cmd">echo $OPEN_TO_WORK</span></div>
+        <div class="t-out"><span>true ✓ — Available for internships</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-num">01 — Compiler Design Lab</div>
+      <div class="project-name">Grammar String Validator</div>
+      <div class="project-desc">Checks if a string belongs to the CFG S→aS|b|Sb|ab. Once a 'b' appears, no 'a' may follow — implemented with flag-based traversal in C++.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">CFG</span><span class="tag">Compiler Design</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">02 — Compiler Design Lab</div>
+      <div class="project-name">Keyword Detector</div>
+      <div class="project-desc">Tokenizes input strings and identifies reserved keywords (if, while, for, int...) — simulates the lexical analysis phase of a compiler.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">Lexical Analysis</span><span class="tag">Tokenization</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">03 — Compiler Design Lab</div>
+      <div class="project-name">Left Recursion Remover</div>
+      <div class="project-desc">Transforms left-recursive grammar (A→Aα|β) into LL(1) compatible form with new non-terminals. Essential for predictive parser construction.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">Grammar</span><span class="tag">LL(1)</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">04 — Compiler Design Lab</div>
+      <div class="project-name">Left Factoring Tool</div>
+      <div class="project-desc">Finds the longest common prefix in grammar productions and rewrites them to defer decisions — eliminates LL(1) parsing conflicts.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">Grammar</span><span class="tag">Parsing</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">05 — Compiler Design Lab</div>
+      <div class="project-name">LEADING Set Finder</div>
+      <div class="project-desc">Computes LEADING symbols for all non-terminals in a CFG — used for building operator precedence parsing tables in compiler theory.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">Parser Tables</span><span class="tag">CFG</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">06 — DSA</div>
+      <div class="project-name">Stack Operations Suite</div>
+      <div class="project-desc">Full array-based stack in C++ with push, pop, peek, overflow/underflow detection, and an interactive menu — demonstrates OOP and DSA fundamentals.</div>
+      <div class="project-tags"><span class="tag">C++</span><span class="tag">OOP</span><span class="tag">DSA</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">07 — AI</div>
+      <div class="project-name">AI Internship Projects</div>
+      <div class="project-desc">Hands-on work from Microsoft + AICTE + IBM internships — ML fundamentals, Azure AI services, NLP pipelines, and generative AI experiments.</div>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Azure AI</span><span class="tag">ML</span><span class="tag">NLP</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">08 — Data Analytics</div>
+      <div class="project-name">Deloitte Analytics Simulation</div>
+      <div class="project-desc">Practical job simulation — completed real-world data analysis and forensic technology tasks as part of Deloitte's virtual experience program via Forage.</div>
+      <div class="project-tags"><span class="tag">Data Analysis</span><span class="tag">Forensic Tech</span><span class="tag">Deloitte</span></div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-num">09 — Web</div>
+      <div class="project-name">Budget Tracker</div>
+      <div class="project-desc">Browser-based expense tracker with categories and localStorage persistence — built with vanilla HTML, CSS, and JavaScript.</div>
+      <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work experience</div>
+  <h2 class="section-title">Internships</h2>
+  <div class="exp-list">
+    <div class="exp-card fade-up">
+      <div>
+        <div class="exp-org">Edunet Foundation · AICTE · IBM SkillsBuild</div>
+        <div class="exp-role">AI Intern — Artificial Intelligence (6 weeks)</div>
+        <div class="exp-desc">6-week AI internship covering machine learning, IBM AI curriculum, and hands-on projects. Certified by IBM SkillsBuild and AICTE. STU ID: STU67e416b30207b1743001267.</div>
+      </div>
+      <div class="exp-date">Jun – Jul 2025</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div>
+        <div class="exp-org">Microsoft · AICTE · Edunet Foundation</div>
+        <div class="exp-role">AI Intern — Foundations of AI (4 weeks)</div>
+        <div class="exp-desc">4-week Microsoft initiative on Foundations of AI implemented by Edunet Foundation in collaboration with AICTE. Institute: ADGITM. Covered Azure AI, ML fundamentals, and generative AI.</div>
+      </div>
+      <div class="exp-date">Apr – May 2025</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div>
+        <div class="exp-org">Deloitte via Forage</div>
+        <div class="exp-role">Data Analytics Job Simulation</div>
+        <div class="exp-desc">Virtual job simulation — completed practical tasks in data analysis and forensic technology. Issued by Forage, signed by Deloitte Chief Human Resources Officer.</div>
+      </div>
+      <div class="exp-date">Jun 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-label">Achievements & credentials</div>
+  <h2 class="section-title">Certificates</h2>
+  <div class="certs-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">IBM SkillsBuild</div>
+      <div class="cert-name">Artificial Intelligence Fundamentals</div>
+      <div class="cert-date">Jul 09, 2025</div>
+      <span class="cert-badge">Credly Verified</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">Fundamentals of Azure AI Services</div>
+      <div class="cert-date">May 9, 2025</div>
+      <span class="cert-badge">Microsoft Learn</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">Azure AI Fundamentals: AI Overview</div>
+      <div class="cert-date">May 9, 2025</div>
+      <span class="cert-badge">Microsoft Learn</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">Azure AI Fundamentals: Generative AI</div>
+      <div class="cert-date">May 9, 2025</div>
+      <span class="cert-badge">Microsoft Learn</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">Introduction to Machine Learning</div>
+      <div class="cert-date">May 9, 2025</div>
+      <span class="cert-badge">Microsoft Learn</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-name">NLP Solutions with Azure AI Services</div>
+      <div class="cert-date">Feb 1, 2024</div>
+      <span class="cert-badge">Microsoft Learn</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Edunet · AICTE · IBM</div>
+      <div class="cert-name">AI Internship — 6 Weeks Completion</div>
+      <div class="cert-date">Jun 18 – Jul 30, 2025</div>
+      <span class="cert-badge">Internship</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Microsoft · AICTE · Edunet</div>
+      <div class="cert-name">Foundations of AI — 4 Weeks Completion</div>
+      <div class="cert-date">Apr 10 – May 10, 2025</div>
+      <span class="cert-badge">Internship</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Deloitte · Forage</div>
+      <div class="cert-name">Data Analytics Job Simulation</div>
+      <div class="cert-date">Jun 10, 2025</div>
+      <span class="cert-badge">Job Simulation</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Simplilearn SkillUp</div>
+      <div class="cert-name">Introduction to Computer Networking</div>
+      <div class="cert-date">Aug 30, 2025 · Code: 8548790</div>
+      <span class="cert-badge">Verified</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">SoarX · Amazon &amp; InsuranceDekho SDEs</div>
+      <div class="cert-name">Master Arrays and Problem-Solving</div>
+      <div class="cert-date">Mar 16, 2024</div>
+      <span class="cert-badge">Participation</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-issuer">Research In and Out (REQ)</div>
+      <div class="cert-name">Stock Market Advance Trading (SMAT)</div>
+      <div class="cert-date">Sep 25, 2022</div>
+      <span class="cert-badge">Excellence</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get in touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p style="color:var(--muted);font-size:0.95rem;line-height:1.8;">
+      Actively looking for internship opportunities. Whether you want to collaborate, talk AI, or grind LeetCode — I'm just an email away.
+    </p>
+    <a href="mailto:shubhanshurds123@gmail.com" class="contact-email">shubhanshurds123@gmail.com</a>
+    <div class="social-links">
+      <a href="#" class="social-link">GitHub</a>
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">LeetCode</a>
+      <a href="#" class="social-link">Twitter / X</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Shubhanshu Kumar</span>
+  <span>DR. AKHILESH DAS GUPTA INSTITUTE OF TECHNOLOGY</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
